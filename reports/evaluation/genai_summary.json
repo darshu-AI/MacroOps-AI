@@ -1,0 +1,130 @@
+{
+  "mode": "offline",
+  "benchmark_sha256": "0e8a332dbd999cfa0ce119910066a9499d73cdd74ce70d47fa65fae4ee080d85",
+  "generated_at_utc": "2026-12-03T09:58:25.610212+00:00",
+  "python": "3.12.14",
+  "total": 30,
+  "attempted": 30,
+  "completed_responses": 30,
+  "counts": {
+    "pass": 28,
+    "fail": 0,
+    "manual-review": 2,
+    "error": 0,
+    "interrupted": 0,
+    "unattempted": 0
+  },
+  "live_responses": 0,
+  "fallback_responses": 20,
+  "intentional_refusals": 10,
+  "provider_errors_observed": 0,
+  "provider_calls_observed": 0,
+  "accuracy_conservative": {
+    "numerator": 28,
+    "denominator": 30,
+    "rate": 0.9333333333333333
+  },
+  "accuracy_completed_reviewed": {
+    "numerator": 28,
+    "denominator": 28,
+    "rate": 1.0
+  },
+  "groundedness_extract_check": {
+    "numerator": 20,
+    "denominator": 20,
+    "rate": 1.0
+  },
+  "unsupported_claim_indicators": 0,
+  "hallucination_rate": null,
+  "retrieval_candidate_precision": {
+    "numerator": 10,
+    "denominator": 10,
+    "rate": 1.0
+  },
+  "citation_relevance": {
+    "numerator": 32,
+    "denominator": 32,
+    "rate": 1.0
+  },
+  "live_success_per_provider_call": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+  },
+  "fallback_per_completed_response": {
+    "numerator": 20,
+    "denominator": 30,
+    "rate": 0.6666666666666666
+  },
+  "unsupported_handling": {
+    "numerator": 8,
+    "denominator": 10,
+    "rate": 0.8
+  },
+  "execution_error_per_attempt": {
+    "numerator": 0,
+    "denominator": 30,
+    "rate": 0.0
+  },
+  "completion": {
+    "numerator": 30,
+    "denominator": 30,
+    "rate": 1.0
+  },
+  "latency_pass": {
+    "n": 28,
+    "mean": 1.7269049642857142,
+    "median": 0.000852,
+    "p95": 1.870897,
+    "below_5s": {
+      "numerator": 27,
+      "denominator": 28,
+      "rate": 0.9642857142857143
+    }
+  },
+  "latency_failed": {
+    "n": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "below_5s": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    }
+  },
+  "latency_manual_review": {
+    "n": 2,
+    "mean": 0.000332,
+    "median": 0.000332,
+    "p95": 0.000339,
+    "below_5s": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1.0
+    }
+  },
+  "latency_fallback": {
+    "n": 20,
+    "mean": 2.41257375,
+    "median": 0.0009065,
+    "p95": 1.870897,
+    "below_5s": {
+      "numerator": 19,
+      "denominator": 20,
+      "rate": 0.95
+    }
+  },
+  "latency_live": {
+    "n": 0,
+    "mean": null,
+    "median": null,
+    "p95": null,
+    "below_5s": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    }
+  },
+  "satisfaction": "PENDING UAT"
+}
