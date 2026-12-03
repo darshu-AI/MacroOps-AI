@@ -1,0 +1,105 @@
+{
+  "coverage": {
+    "total_orders": 100000,
+    "picking_orders": 25000,
+    "delivery_orders": 25000,
+    "orders_with_picking": 25000,
+    "orders_with_delivery": 25000,
+    "orders_with_both": 25000,
+    "orders_with_picking_only": 0,
+    "orders_with_delivery_only": 0,
+    "orders_with_neither": 75000,
+    "picking_orphans": 0,
+    "delivery_orphans": 0,
+    "picking_and_delivery_sets_identical": true
+  },
+  "workforce_identity": {
+    "rows": 10000,
+    "distinct_employee_ids": 2456,
+    "repeated_employee_id_values": 2287,
+    "duplicate_rows_above_first_occurrence": 7544,
+    "rows_involved_in_repeated_ids": 9831,
+    "max_occurrences_for_one_id": 13,
+    "repeated_ids_with_conflicting_values": {
+      "role": 2131,
+      "store_id": 2282,
+      "shift": 2134,
+      "tasks_completed": 2269,
+      "tasks_pending": 2239
+    },
+    "full_row_duplicates": 0
+  },
+  "operational_timelines": {
+    "joined_rows": 25000,
+    "order_time_after_pick_start": 0,
+    "pick_start_after_pick_end": 0,
+    "pick_end_after_assignment": 24006,
+    "assignment_after_pickup": 0,
+    "pickup_after_delivery_time": 0,
+    "delivery_time_equals_order_actual": 0,
+    "delivery_time_mismatch": 25000,
+    "promised_time_before_order_time": 0,
+    "actual_delivery_before_order_time": 0
+  },
+  "delivery_delay": {
+    "rows": 100000,
+    "abs_difference_gt_0_1_minutes": 9875,
+    "max_abs_difference_minutes": 10.8694797193,
+    "positive_delay_agreement_with_supplied_sla_label": 99734,
+    "non_negative_delay_rows": 100000,
+    "breached_rows_with_zero_supplied_delay": 266,
+    "not_breached_rows_with_positive_supplied_delay": 0,
+    "sla_label_matches_timestamp_rule": 100000
+  },
+  "inventory_accuracy": {
+    "rows": 40000,
+    "expected_formula": "min(physical_stock / system_stock, 1) * 100",
+    "exact_or_float_tolerance_matches": 23277,
+    "matches_when_rounded_to_1_decimal": 40000,
+    "max_abs_difference_before_rounding": 0.04999999999999716,
+    "rounding_decimal_places": 1
+  },
+  "sla_status": {
+    "Cancelled": {
+      "not_breached": 193,
+      "breached": 1602,
+      "total": 1795,
+      "breach_rate": 0.892479
+    },
+    "Delivered_Late": {
+      "not_breached": 0,
+      "breached": 87392,
+      "total": 87392,
+      "breach_rate": 1.0
+    },
+    "Delivered_On_Time": {
+      "not_breached": 10057,
+      "breached": 0,
+      "total": 10057,
+      "breach_rate": 0.0
+    },
+    "Failed": {
+      "not_breached": 76,
+      "breached": 680,
+      "total": 756,
+      "breach_rate": 0.899471
+    },
+    "exception_statuses": [
+      "Cancelled",
+      "Failed"
+    ]
+  },
+  "snapshot_timing": {
+    "inventory": {
+      "rows": 40000,
+      "snapshot_timing_status": "SNAPSHOT_TIMING_UNKNOWN",
+      "snapshot_timestamp_column_present": false
+    },
+    "workforce": {
+      "rows": 10000,
+      "snapshot_timing_status": "SNAPSHOT_TIMING_UNKNOWN",
+      "snapshot_timestamp_column_present": false
+    },
+    "resolution": "B-08 is recorded as an explicit data-quality flag in inventory and workforce curated outputs. No snapshot timestamp was inferred."
+  }
+}

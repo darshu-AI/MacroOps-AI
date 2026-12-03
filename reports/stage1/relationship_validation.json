@@ -1,0 +1,81 @@
+{
+  "stage": "Stage 1 direct verification",
+  "data_classification": "SYNTHETIC_DEMONSTRATION_DATA",
+  "coverage": {
+    "total_orders": 100000,
+    "picking_orders": 25000,
+    "delivery_orders": 25000,
+    "orders_with_picking": 25000,
+    "orders_with_delivery": 25000,
+    "orders_with_both": 25000,
+    "orders_with_picking_only": 0,
+    "orders_with_delivery_only": 0,
+    "orders_with_neither": 75000,
+    "picking_orphans": 0,
+    "delivery_orphans": 0,
+    "picking_and_delivery_sets_identical": true
+  },
+  "checks": [
+    {
+      "check": "orders.order_id unique",
+      "observed": 100000,
+      "expected": 100000,
+      "status": "PASS"
+    },
+    {
+      "check": "picking.order_id unique",
+      "observed": 25000,
+      "expected": 25000,
+      "status": "PASS"
+    },
+    {
+      "check": "delivery.order_id unique",
+      "observed": 25000,
+      "expected": 25000,
+      "status": "PASS"
+    },
+    {
+      "check": "inventory (store_id, sku_id) unique",
+      "observed": 40000,
+      "expected": 40000,
+      "status": "PASS"
+    },
+    {
+      "check": "picking orphans",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "delivery orphans",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "order stores present in inventory",
+      "observed": 100,
+      "expected": 100,
+      "status": "PASS"
+    },
+    {
+      "check": "order stores present in workforce",
+      "observed": 100,
+      "expected": 100,
+      "status": "PASS"
+    },
+    {
+      "check": "picker_id direct employee_id matches",
+      "observed": 0,
+      "expected": "CONFIRM_CROSSWALK",
+      "status": "UNRESOLVED"
+    },
+    {
+      "check": "rider_id direct employee_id matches",
+      "observed": 0,
+      "expected": "CONFIRM_CROSSWALK",
+      "status": "UNRESOLVED"
+    }
+  ],
+  "note": "Coverage gaps are preserved with flags. No missing operational rows were imputed and no workforce crosswalk was inferred."
+}

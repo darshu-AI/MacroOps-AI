@@ -1,0 +1,272 @@
+{
+  "stage": "Stage 1 curated data summary",
+  "data_classification": "SYNTHETIC_DEMONSTRATION_DATA",
+  "datasets": {
+    "orders": {
+      "raw_rows": 100000,
+      "curated_rows": 100000,
+      "original_columns_preserved": true,
+      "original_column_count": 10,
+      "added_column_count": 14,
+      "added_columns": [
+        "order_time_parsed",
+        "promised_time_parsed",
+        "actual_delivery_time_parsed",
+        "timestamp_parse_ok",
+        "timestamp_delay_minutes",
+        "delay_minutes_difference",
+        "delay_magnitude_mismatch_gt_0_1min",
+        "sla_label_matches_timestamp_rule",
+        "sla_status_cohort_provisional",
+        "sla_rule_status",
+        "sla_label_preserved",
+        "ops_record_coverage",
+        "source_row_number",
+        "data_classification"
+      ],
+      "raw_columns_unchanged": true,
+      "empty_cells": 0,
+      "quality_flags": {
+        "timestamp_parse_ok": {
+          "true": 100000,
+          "false": 0
+        },
+        "delay_magnitude_mismatch_gt_0_1min": {
+          "true": 9875,
+          "false": 90125
+        },
+        "sla_label_matches_timestamp_rule": {
+          "true": 100000,
+          "false": 0
+        }
+      },
+      "provisional_status_cohorts": {
+        "DELIVERED_STATUS_COHORT_PROVISIONAL": 97449,
+        "EXCEPTION_COHORT_UNRESOLVED": 2551
+      },
+      "ops_record_coverage": {
+        "ORDER_ONLY": 75000,
+        "BOTH_PICKING_DELIVERY": 25000
+      },
+      "sla_rule_status": {
+        "SUPPLIED_LABEL_PRESERVED_TIMESTAMP_RULE_MATCH": 97449,
+        "SUPPLIED_LABEL_PRESERVED_SLA_RULE_UNRESOLVED": 2551
+      }
+    },
+    "inventory": {
+      "raw_rows": 40000,
+      "curated_rows": 40000,
+      "original_columns_preserved": true,
+      "original_column_count": 7,
+      "added_column_count": 11,
+      "added_columns": [
+        "stock_variance_expected",
+        "stock_variance_matches",
+        "inventory_accuracy_pct_expected",
+        "inventory_accuracy_abs_difference",
+        "inventory_accuracy_matches_rounded_1dp",
+        "stockout_flag_matches_physical_zero",
+        "negative_stock_variance_valid",
+        "snapshot_timing_status",
+        "snapshot_timestamp_present",
+        "source_row_number",
+        "data_classification"
+      ],
+      "raw_columns_unchanged": true,
+      "empty_cells": 0,
+      "quality_flags": {
+        "stock_variance_matches": {
+          "true": 40000,
+          "false": 0
+        },
+        "inventory_accuracy_matches_rounded_1dp": {
+          "true": 40000,
+          "false": 0
+        },
+        "stockout_flag_matches_physical_zero": {
+          "true": 40000,
+          "false": 0
+        },
+        "negative_stock_variance_valid": {
+          "true": 19021,
+          "false": 20979
+        },
+        "snapshot_timestamp_present": {
+          "true": 0,
+          "false": 40000
+        }
+      }
+    },
+    "picking": {
+      "raw_rows": 25000,
+      "curated_rows": 25000,
+      "original_columns_preserved": true,
+      "original_column_count": 7,
+      "added_column_count": 11,
+      "added_columns": [
+        "pick_start_parsed",
+        "pick_end_parsed",
+        "timestamp_parse_ok",
+        "order_time_le_pick_start",
+        "pick_start_le_pick_end",
+        "items_total_matches_order_count",
+        "items_missing_present",
+        "picker_id_direct_workforce_match",
+        "picker_workforce_link_status",
+        "source_row_number",
+        "data_classification"
+      ],
+      "raw_columns_unchanged": true,
+      "empty_cells": 0,
+      "quality_flags": {
+        "timestamp_parse_ok": {
+          "true": 25000,
+          "false": 0
+        },
+        "order_time_le_pick_start": {
+          "true": 25000,
+          "false": 0
+        },
+        "pick_start_le_pick_end": {
+          "true": 25000,
+          "false": 0
+        },
+        "items_total_matches_order_count": {
+          "true": 25000,
+          "false": 0
+        },
+        "items_missing_present": {
+          "true": 2920,
+          "false": 22080
+        },
+        "picker_id_direct_workforce_match": {
+          "true": 0,
+          "false": 25000
+        }
+      }
+    },
+    "delivery": {
+      "raw_rows": 25000,
+      "curated_rows": 25000,
+      "original_columns_preserved": true,
+      "original_column_count": 7,
+      "added_column_count": 14,
+      "added_columns": [
+        "assignment_time_parsed",
+        "pickup_time_parsed",
+        "delivery_time_parsed",
+        "timestamp_parse_ok",
+        "pick_end_le_assignment",
+        "assignment_le_pickup",
+        "pickup_le_delivery_time",
+        "delivery_time_equals_order_actual",
+        "delivery_time_mismatch",
+        "delivery_time_authority_unresolved",
+        "rider_id_direct_workforce_match",
+        "rider_workforce_link_status",
+        "source_row_number",
+        "data_classification"
+      ],
+      "raw_columns_unchanged": true,
+      "empty_cells": 0,
+      "quality_flags": {
+        "timestamp_parse_ok": {
+          "true": 25000,
+          "false": 0
+        },
+        "pick_end_le_assignment": {
+          "true": 994,
+          "false": 24006
+        },
+        "assignment_le_pickup": {
+          "true": 25000,
+          "false": 0
+        },
+        "pickup_le_delivery_time": {
+          "true": 25000,
+          "false": 0
+        },
+        "delivery_time_equals_order_actual": {
+          "true": 0,
+          "false": 25000
+        },
+        "delivery_time_mismatch": {
+          "true": 25000,
+          "false": 0
+        },
+        "delivery_time_authority_unresolved": {
+          "true": 25000,
+          "false": 0
+        },
+        "rider_id_direct_workforce_match": {
+          "true": 0,
+          "false": 25000
+        }
+      }
+    },
+    "workforce": {
+      "raw_rows": 10000,
+      "curated_rows": 10000,
+      "original_columns_preserved": true,
+      "original_column_count": 6,
+      "added_column_count": 14,
+      "added_columns": [
+        "employee_id_occurrences",
+        "employee_id_repeated",
+        "employee_id_role_conflict",
+        "employee_id_store_id_conflict",
+        "employee_id_shift_conflict",
+        "employee_id_tasks_completed_conflict",
+        "employee_id_tasks_pending_conflict",
+        "employee_id_any_attribute_conflict",
+        "workforce_identity_status",
+        "picker_rider_link_status",
+        "snapshot_timing_status",
+        "snapshot_timestamp_present",
+        "source_row_number",
+        "data_classification"
+      ],
+      "raw_columns_unchanged": true,
+      "empty_cells": 0,
+      "quality_flags": {
+        "employee_id_repeated": {
+          "true": 9831,
+          "false": 169
+        },
+        "employee_id_role_conflict": {
+          "true": 9454,
+          "false": 546
+        },
+        "employee_id_store_id_conflict": {
+          "true": 9821,
+          "false": 179
+        },
+        "employee_id_shift_conflict": {
+          "true": 9460,
+          "false": 540
+        },
+        "employee_id_tasks_completed_conflict": {
+          "true": 9794,
+          "false": 206
+        },
+        "employee_id_tasks_pending_conflict": {
+          "true": 9727,
+          "false": 273
+        },
+        "employee_id_any_attribute_conflict": {
+          "true": 9831,
+          "false": 169
+        },
+        "snapshot_timestamp_present": {
+          "true": 0,
+          "false": 10000
+        }
+      },
+      "workforce_identity_status": {
+        "UNRESOLVED_DUPLICATE_ID": 9831,
+        "UNIQUE_IN_FILE": 169
+      }
+    }
+  },
+  "note": "All metrics in this summary are structural validation counts from synthetic demonstration data. No business KPI was calculated."
+}

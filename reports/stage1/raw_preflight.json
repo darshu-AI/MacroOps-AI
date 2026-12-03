@@ -1,0 +1,394 @@
+{
+  "stage": "Stage 1 \u2014 Data Foundation and Curated Analytical Layer",
+  "generated_at_utc": "2026-12-03T06:38:36.442903+00:00",
+  "status": "PASS",
+  "data_classification": "SYNTHETIC_DEMONSTRATION_DATA",
+  "raw_dir": "Datasets/Dummy Data _Phase 03",
+  "manifest_path": "docs/data/raw_manifest.sha256",
+  "checksums": {
+    "manifest_entries": 6,
+    "actual_files": 6,
+    "missing_files": [],
+    "unexpected_files": [],
+    "all_match": true,
+    "files": {
+      "README.txt": {
+        "expected_sha256": "ce38494699038ca440d40217c6bc74ccf97097d09be32098da9b6d8e2cb370de",
+        "actual_sha256": "ce38494699038ca440d40217c6bc74ccf97097d09be32098da9b6d8e2cb370de",
+        "match": true
+      },
+      "delivery.csv": {
+        "expected_sha256": "f4c19c0f846e79a14fbff23e29fb313bf0ee2cf5f0529feeb1220b00ed4271e3",
+        "actual_sha256": "f4c19c0f846e79a14fbff23e29fb313bf0ee2cf5f0529feeb1220b00ed4271e3",
+        "match": true
+      },
+      "inventory.csv": {
+        "expected_sha256": "718d07e1b0a99de197c1d5ea36fa369a2ba89d3bdd433ab5d4ef3fcdd73b015e",
+        "actual_sha256": "718d07e1b0a99de197c1d5ea36fa369a2ba89d3bdd433ab5d4ef3fcdd73b015e",
+        "match": true
+      },
+      "orders.csv": {
+        "expected_sha256": "062d3bd398745301ee9cda59d2e6b156f8ff37715f4644c41c50e14f163dfb5b",
+        "actual_sha256": "062d3bd398745301ee9cda59d2e6b156f8ff37715f4644c41c50e14f163dfb5b",
+        "match": true
+      },
+      "picking.csv": {
+        "expected_sha256": "650944cb3b08774a80f7e22b66bfd2fa816ed36b62e0290d96534581b9c57a55",
+        "actual_sha256": "650944cb3b08774a80f7e22b66bfd2fa816ed36b62e0290d96534581b9c57a55",
+        "match": true
+      },
+      "workforce.csv": {
+        "expected_sha256": "8b65f6091eec1208f3f35fac345904b3996ef8b4872382be3aeb3ce01115c813",
+        "actual_sha256": "8b65f6091eec1208f3f35fac345904b3996ef8b4872382be3aeb3ce01115c813",
+        "match": true
+      }
+    }
+  },
+  "files": {
+    "orders": {
+      "filename": "orders.csv",
+      "schema": {
+        "dataset": "orders",
+        "expected_rows": 100000,
+        "actual_rows": 100000,
+        "rows_match": true,
+        "expected_columns": [
+          "order_id",
+          "store_id",
+          "order_time",
+          "item_count",
+          "order_value",
+          "promised_time",
+          "actual_delivery_time",
+          "status",
+          "sla_breached",
+          "delivery_delay_minutes"
+        ],
+        "actual_columns": [
+          "order_id",
+          "store_id",
+          "order_time",
+          "item_count",
+          "order_value",
+          "promised_time",
+          "actual_delivery_time",
+          "status",
+          "sla_breached",
+          "delivery_delay_minutes"
+        ],
+        "columns_match": true,
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "empty_cells": 0,
+        "status": "PASS"
+      },
+      "identifier_violations": {
+        "order_id": {
+          "pattern": "^ORD-\\d{6}$",
+          "violation_count": 0,
+          "examples": []
+        },
+        "store_id": {
+          "pattern": "^ST\\d{3}$",
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "identifier_violation_total": 0,
+      "categorical_violations": {
+        "status": {
+          "allowed_values": [
+            "Cancelled",
+            "Delivered_Late",
+            "Delivered_On_Time",
+            "Failed"
+          ],
+          "violation_count": 0,
+          "examples": []
+        },
+        "sla_breached": {
+          "allowed_values": [
+            "0",
+            "1"
+          ],
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "categorical_violation_total": 0,
+      "datetime_parse_failures": {
+        "order_time": {
+          "parse_failure_count": 0
+        },
+        "promised_time": {
+          "parse_failure_count": 0
+        },
+        "actual_delivery_time": {
+          "parse_failure_count": 0
+        }
+      },
+      "datetime_parse_failure_total": 0,
+      "full_row_duplicates": 0,
+      "status": "PASS"
+    },
+    "inventory": {
+      "filename": "inventory.csv",
+      "schema": {
+        "dataset": "inventory",
+        "expected_rows": 40000,
+        "actual_rows": 40000,
+        "rows_match": true,
+        "expected_columns": [
+          "store_id",
+          "sku_id",
+          "system_stock",
+          "physical_stock",
+          "stockout",
+          "stock_variance",
+          "inventory_accuracy_pct"
+        ],
+        "actual_columns": [
+          "store_id",
+          "sku_id",
+          "system_stock",
+          "physical_stock",
+          "stockout",
+          "stock_variance",
+          "inventory_accuracy_pct"
+        ],
+        "columns_match": true,
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "empty_cells": 0,
+        "status": "PASS"
+      },
+      "identifier_violations": {
+        "store_id": {
+          "pattern": "^ST\\d{3}$",
+          "violation_count": 0,
+          "examples": []
+        },
+        "sku_id": {
+          "pattern": "^SKU\\d{4}$",
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "identifier_violation_total": 0,
+      "categorical_violations": {
+        "stockout": {
+          "allowed_values": [
+            "No",
+            "Yes"
+          ],
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "categorical_violation_total": 0,
+      "datetime_parse_failures": {},
+      "datetime_parse_failure_total": 0,
+      "full_row_duplicates": 0,
+      "status": "PASS"
+    },
+    "picking": {
+      "filename": "picking.csv",
+      "schema": {
+        "dataset": "picking",
+        "expected_rows": 25000,
+        "actual_rows": 25000,
+        "rows_match": true,
+        "expected_columns": [
+          "order_id",
+          "picker_id",
+          "pick_start",
+          "pick_end",
+          "items_picked",
+          "items_missing",
+          "pick_duration_minutes"
+        ],
+        "actual_columns": [
+          "order_id",
+          "picker_id",
+          "pick_start",
+          "pick_end",
+          "items_picked",
+          "items_missing",
+          "pick_duration_minutes"
+        ],
+        "columns_match": true,
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "empty_cells": 0,
+        "status": "PASS"
+      },
+      "identifier_violations": {
+        "order_id": {
+          "pattern": "^ORD-\\d{6}$",
+          "violation_count": 0,
+          "examples": []
+        },
+        "picker_id": {
+          "pattern": "^PICK\\d{5}$",
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "identifier_violation_total": 0,
+      "categorical_violations": {},
+      "categorical_violation_total": 0,
+      "datetime_parse_failures": {
+        "pick_start": {
+          "parse_failure_count": 0
+        },
+        "pick_end": {
+          "parse_failure_count": 0
+        }
+      },
+      "datetime_parse_failure_total": 0,
+      "full_row_duplicates": 0,
+      "status": "PASS"
+    },
+    "delivery": {
+      "filename": "delivery.csv",
+      "schema": {
+        "dataset": "delivery",
+        "expected_rows": 25000,
+        "actual_rows": 25000,
+        "rows_match": true,
+        "expected_columns": [
+          "order_id",
+          "rider_id",
+          "assignment_time",
+          "pickup_time",
+          "delivery_time",
+          "distance_km",
+          "assignment_delay_minutes"
+        ],
+        "actual_columns": [
+          "order_id",
+          "rider_id",
+          "assignment_time",
+          "pickup_time",
+          "delivery_time",
+          "distance_km",
+          "assignment_delay_minutes"
+        ],
+        "columns_match": true,
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "empty_cells": 0,
+        "status": "PASS"
+      },
+      "identifier_violations": {
+        "order_id": {
+          "pattern": "^ORD-\\d{6}$",
+          "violation_count": 0,
+          "examples": []
+        },
+        "rider_id": {
+          "pattern": "^RID\\d{5}$",
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "identifier_violation_total": 0,
+      "categorical_violations": {},
+      "categorical_violation_total": 0,
+      "datetime_parse_failures": {
+        "assignment_time": {
+          "parse_failure_count": 0
+        },
+        "pickup_time": {
+          "parse_failure_count": 0
+        },
+        "delivery_time": {
+          "parse_failure_count": 0
+        }
+      },
+      "datetime_parse_failure_total": 0,
+      "full_row_duplicates": 0,
+      "status": "PASS"
+    },
+    "workforce": {
+      "filename": "workforce.csv",
+      "schema": {
+        "dataset": "workforce",
+        "expected_rows": 10000,
+        "actual_rows": 10000,
+        "rows_match": true,
+        "expected_columns": [
+          "employee_id",
+          "role",
+          "store_id",
+          "shift",
+          "tasks_completed",
+          "tasks_pending"
+        ],
+        "actual_columns": [
+          "employee_id",
+          "role",
+          "store_id",
+          "shift",
+          "tasks_completed",
+          "tasks_pending"
+        ],
+        "columns_match": true,
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "empty_cells": 0,
+        "status": "PASS"
+      },
+      "identifier_violations": {
+        "employee_id": {
+          "pattern": "^EMP\\d{5}$",
+          "violation_count": 0,
+          "examples": []
+        },
+        "store_id": {
+          "pattern": "^ST\\d{3}$",
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "identifier_violation_total": 0,
+      "categorical_violations": {
+        "role": {
+          "allowed_values": [
+            "Packer",
+            "Picker",
+            "Rider Coordinator",
+            "Store Associate",
+            "Supervisor"
+          ],
+          "violation_count": 0,
+          "examples": []
+        },
+        "shift": {
+          "allowed_values": [
+            "Afternoon",
+            "Evening",
+            "Morning",
+            "Night"
+          ],
+          "violation_count": 0,
+          "examples": []
+        }
+      },
+      "categorical_violation_total": 0,
+      "datetime_parse_failures": {},
+      "datetime_parse_failure_total": 0,
+      "full_row_duplicates": 0,
+      "status": "PASS"
+    }
+  },
+  "summary": {
+    "checksums_pass": true,
+    "all_schema_rows_match": true,
+    "all_schema_columns_match": true,
+    "total_empty_cells": 0,
+    "total_full_row_duplicates": 0,
+    "total_identifier_violations": 0,
+    "total_datetime_parse_failures": 0
+  }
+}

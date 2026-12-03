@@ -1,0 +1,38 @@
+test_curated_row_counts_equal_raw (test_curation.TestCuration.test_curated_row_counts_equal_raw) ... ok
+test_original_columns_and_values_unchanged (test_curation.TestCuration.test_original_columns_and_values_unchanged) ... ok
+test_sla_rule_status_derived_from_timestamp_match_flag (test_curation.TestCuration.test_sla_rule_status_derived_from_timestamp_match_flag) ... ok
+test_snapshot_timing_unknown_flags (test_curation.TestCuration.test_snapshot_timing_unknown_flags) ... ok
+test_summary_records_added_columns (test_curation.TestCuration.test_summary_records_added_columns) ... ok
+test_supplied_sla_label_preserved (test_curation.TestCuration.test_supplied_sla_label_preserved) ... ok
+test_synthetic_classification_on_every_row (test_curation.TestCuration.test_synthetic_classification_on_every_row) ... ok
+test_workforce_not_deduplicated (test_curation.TestCuration.test_workforce_not_deduplicated) ... ok
+test_b10_recorded_as_deferred (test_lineage.TestLineage.test_b10_recorded_as_deferred) ... ok
+test_curated_output_hashes_match_files (test_lineage.TestLineage.test_curated_output_hashes_match_files) ... ok
+test_post_build_checksums_recorded (test_lineage.TestLineage.test_post_build_checksums_recorded) ... ok
+test_raw_checksums_still_match_after_build (test_lineage.TestLineage.test_raw_checksums_still_match_after_build) ... ok
+test_snapshot_timing_rule_recorded (test_lineage.TestLineage.test_snapshot_timing_rule_recorded) ... ok
+test_transform_log_status (test_lineage.TestLineage.test_transform_log_status) ... ok
+test_unresolved_rules_are_recorded (test_lineage.TestLineage.test_unresolved_rules_are_recorded) ... ok
+test_checksums_match_manifest (test_preflight.TestPreflight.test_checksums_match_manifest) ... ok
+test_expected_row_counts (test_preflight.TestPreflight.test_expected_row_counts) ... ok
+test_no_identifier_violations (test_preflight.TestPreflight.test_no_identifier_violations) ... ok
+test_no_null_cells_or_parse_failures (test_preflight.TestPreflight.test_no_null_cells_or_parse_failures) ... ok
+test_overall_status_pass (test_preflight.TestPreflight.test_overall_status_pass) ... ok
+test_coverage_counts (test_relationships.TestRelationships.test_coverage_counts) ... ok
+test_delay_sign_resolved (test_relationships.TestRelationships.test_delay_sign_resolved) ... ok
+test_delivery_time_mismatch_resolved (test_relationships.TestRelationships.test_delivery_time_mismatch_resolved) ... ok
+test_inventory_accuracy_rounding_resolved (test_relationships.TestRelationships.test_inventory_accuracy_rounding_resolved) ... ok
+test_no_direct_resource_matches (test_relationships.TestRelationships.test_no_direct_resource_matches) ... ok
+test_no_orphan_operational_rows (test_relationships.TestRelationships.test_no_orphan_operational_rows) ... ok
+test_workforce_duplicate_definitions (test_relationships.TestRelationships.test_workforce_duplicate_definitions) ... ok
+test_all_curated_tables_present (test_sqlite_parity.TestSqliteParity.test_all_curated_tables_present) ... ok
+test_delivery_sqlite_matches_csv (test_sqlite_parity.TestSqliteParity.test_delivery_sqlite_matches_csv) ... ok
+test_inventory_sqlite_matches_csv (test_sqlite_parity.TestSqliteParity.test_inventory_sqlite_matches_csv) ... ok
+test_orders_sqlite_matches_csv (test_sqlite_parity.TestSqliteParity.test_orders_sqlite_matches_csv) ... ok
+test_picking_sqlite_matches_csv (test_sqlite_parity.TestSqliteParity.test_picking_sqlite_matches_csv) ... ok
+test_workforce_sqlite_matches_csv (test_sqlite_parity.TestSqliteParity.test_workforce_sqlite_matches_csv) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 31.500s
+
+OK

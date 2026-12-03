@@ -1,0 +1,176 @@
+{
+  "stage": "Stage 1 curated data validation",
+  "generated_at_utc": "2026-12-03T06:38:39.856626+00:00",
+  "status": "PASS",
+  "data_classification": "SYNTHETIC_DEMONSTRATION_DATA",
+  "raw_checksums_pass": true,
+  "datasets": {
+    "orders": {
+      "path": "Datasets/processed/orders_curated.csv",
+      "rows": 100000,
+      "original_column_count": 10,
+      "added_column_count": 14,
+      "added_columns": [
+        "order_time_parsed",
+        "promised_time_parsed",
+        "actual_delivery_time_parsed",
+        "timestamp_parse_ok",
+        "timestamp_delay_minutes",
+        "delay_minutes_difference",
+        "delay_magnitude_mismatch_gt_0_1min",
+        "sla_label_matches_timestamp_rule",
+        "sla_status_cohort_provisional",
+        "sla_rule_status",
+        "sla_label_preserved",
+        "ops_record_coverage",
+        "source_row_number",
+        "data_classification"
+      ],
+      "checks": {
+        "row_count_matches_raw": true,
+        "original_columns_in_order": true,
+        "raw_values_unchanged": true,
+        "no_empty_cells": true,
+        "synthetic_label_present": true,
+        "source_row_number_present": true,
+        "quality_flags_match_summary": true,
+        "order_id_unique": true
+      },
+      "status": "PASS"
+    },
+    "inventory": {
+      "path": "Datasets/processed/inventory_curated.csv",
+      "rows": 40000,
+      "original_column_count": 7,
+      "added_column_count": 11,
+      "added_columns": [
+        "stock_variance_expected",
+        "stock_variance_matches",
+        "inventory_accuracy_pct_expected",
+        "inventory_accuracy_abs_difference",
+        "inventory_accuracy_matches_rounded_1dp",
+        "stockout_flag_matches_physical_zero",
+        "negative_stock_variance_valid",
+        "snapshot_timing_status",
+        "snapshot_timestamp_present",
+        "source_row_number",
+        "data_classification"
+      ],
+      "checks": {
+        "row_count_matches_raw": true,
+        "original_columns_in_order": true,
+        "raw_values_unchanged": true,
+        "no_empty_cells": true,
+        "synthetic_label_present": true,
+        "source_row_number_present": true,
+        "quality_flags_match_summary": true,
+        "composite_key_unique": true
+      },
+      "status": "PASS"
+    },
+    "picking": {
+      "path": "Datasets/processed/picking_curated.csv",
+      "rows": 25000,
+      "original_column_count": 7,
+      "added_column_count": 11,
+      "added_columns": [
+        "pick_start_parsed",
+        "pick_end_parsed",
+        "timestamp_parse_ok",
+        "order_time_le_pick_start",
+        "pick_start_le_pick_end",
+        "items_total_matches_order_count",
+        "items_missing_present",
+        "picker_id_direct_workforce_match",
+        "picker_workforce_link_status",
+        "source_row_number",
+        "data_classification"
+      ],
+      "checks": {
+        "row_count_matches_raw": true,
+        "original_columns_in_order": true,
+        "raw_values_unchanged": true,
+        "no_empty_cells": true,
+        "synthetic_label_present": true,
+        "source_row_number_present": true,
+        "quality_flags_match_summary": true,
+        "order_id_unique": true
+      },
+      "status": "PASS"
+    },
+    "delivery": {
+      "path": "Datasets/processed/delivery_curated.csv",
+      "rows": 25000,
+      "original_column_count": 7,
+      "added_column_count": 14,
+      "added_columns": [
+        "assignment_time_parsed",
+        "pickup_time_parsed",
+        "delivery_time_parsed",
+        "timestamp_parse_ok",
+        "pick_end_le_assignment",
+        "assignment_le_pickup",
+        "pickup_le_delivery_time",
+        "delivery_time_equals_order_actual",
+        "delivery_time_mismatch",
+        "delivery_time_authority_unresolved",
+        "rider_id_direct_workforce_match",
+        "rider_workforce_link_status",
+        "source_row_number",
+        "data_classification"
+      ],
+      "checks": {
+        "row_count_matches_raw": true,
+        "original_columns_in_order": true,
+        "raw_values_unchanged": true,
+        "no_empty_cells": true,
+        "synthetic_label_present": true,
+        "source_row_number_present": true,
+        "quality_flags_match_summary": true,
+        "order_id_unique": true
+      },
+      "status": "PASS"
+    },
+    "workforce": {
+      "path": "Datasets/processed/workforce_curated.csv",
+      "rows": 10000,
+      "original_column_count": 6,
+      "added_column_count": 14,
+      "added_columns": [
+        "employee_id_occurrences",
+        "employee_id_repeated",
+        "employee_id_role_conflict",
+        "employee_id_store_id_conflict",
+        "employee_id_shift_conflict",
+        "employee_id_tasks_completed_conflict",
+        "employee_id_tasks_pending_conflict",
+        "employee_id_any_attribute_conflict",
+        "workforce_identity_status",
+        "picker_rider_link_status",
+        "snapshot_timing_status",
+        "snapshot_timestamp_present",
+        "source_row_number",
+        "data_classification"
+      ],
+      "checks": {
+        "row_count_matches_raw": true,
+        "original_columns_in_order": true,
+        "raw_values_unchanged": true,
+        "no_empty_cells": true,
+        "synthetic_label_present": true,
+        "source_row_number_present": true,
+        "quality_flags_match_summary": true,
+        "employee_id_not_deduplicated": true
+      },
+      "status": "PASS"
+    }
+  },
+  "analytics_db": {
+    "path": "reports/data/analytics.sqlite",
+    "checks": {
+      "exists": true,
+      "non_empty": true
+    }
+  },
+  "errors": []
+}
