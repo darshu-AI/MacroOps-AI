@@ -1,0 +1,58 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{graphicx,booktabs,hyperref}
+\title{MacroOps AI: An Evidence-Grounded Generative AI Platform for Fulfillment and Last-Mile Operations Intelligence}
+\author{[Author name]}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This study documents a local operations prototype that integrates historical service-level analysis, exception case management, and cited answers over a synthetic September 2026 snapshot. A read-only analytics layer supports calculations, while an optional language model selects evidence for extractive responses. Independent SQL verified ten operational references. Offline and live runs each completed 30 cases. The live run yielded 28 automated passes and 15 successful evidence selections across 20 provider calls. Developer-confirmed review raised the combined functional assessment to 30/30. Developer acceptance included one qualified persistence task. Independent stakeholder validation remains pending.
+\end{abstract}
+\noindent\textbf{Keywords:} fulfillment, last mile, service-level agreement, evidence grounding, operational analytics
+
+\section{Introduction and problem}
+Operational staff often need both a metric and its definition before acting. Different denominators can make apparent SLA changes misleading. Exception context and ownership can also be lost between views. MacroOps AI was developed within the September to November 30, 2026 internship schedule. Its evaluation uses a September 2026 historical dataset.
+
+\section{Research objectives}
+The prototype tests whether a single local interface can reconcile operations metrics, retain exception resolution state, and answer supported documentation or calculation questions with traceable sources. It also examines whether unsupported demands for policies, causal explanations or prospective risk can receive explicit refusals.
+
+\section{Related work}
+Lewis et al.~\cite{lewis2020rag} combined model parameters with retrieved external information for knowledge-intensive language tasks. MacroOps AI uses the same broad principle of external evidence with lexical retrieval and validated extracts in a small domain. Es et al.~\cite{es2024ragas} distinguish retrieval quality and evidence use as dimensions of evaluation. The present evaluation adopts that distinction with a manually authored gold rubric, observed candidate labels and deterministic checks.
+
+\section{Proposed system}
+Streamlit exposes operational views and two independent assistant chats. Pandas implements KPI aggregations. SQLite holds curated analytical tables and resolution state. The Knowledge Assistant checks scope and ranks verified repository passages. The Copilot maps supported questions to read-only calculations and supplies numerical evidence alongside definitions. Groq serves \texttt{openai/gpt-oss-20b} in the configured live path. The model selects source IDs. The application validates those IDs and renders the associated extracts. The offline path uses the same evidence and labels its output as fallback.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/01_architecture.pdf}
+\caption{High-level evidence flow in the local prototype.}
+\end{figure}
+
+\section{Dataset and data engineering}
+The synthetic snapshot contains 100,000 orders, with 25,000 orders carrying both picking and delivery records. Preflight checks six original file hashes. Curation preserves source values and supplied SLA labels and adds traceability fields and provisional cohorts. Curated CSV and SQLite support repeatable verification. Inventory snapshot timing and authoritative timestamp decisions remain unresolved.
+
+\section{KPI methodology}
+The provisional delivered SLA denominator covers 97,449 delivered orders. Of these, 87,392 were labelled late, yielding 89.68\% at displayed precision. The 2,551 cancelled or failed orders remain outside that denominator. The time-derived delay uses order actual-delivery time less promised time. A historical near miss is an unbreached on-time completion within the inclusive 0--60 minute window preceding the promise. The snapshot contains 10,057 such cases.
+
+\section{Experimental methodology}
+The frozen benchmark contains ten knowledge, ten operational, five unsupported and five boundary questions. SQL and documented rules establish expected results independently. The runner calls the application interface sequentially, records retrieval and supplied evidence when observable, and saves each result with a pre-attempt reservation. The benchmark reports all planned cases and leaves subjective ambiguity for review. Candidate precision uses observed retrieved labels rather than citations. Timings use a monotonic elapsed clock around the assistant call.
+
+\section{Results and discussion}
+The previous product regression recorded 71 passing tests. Offline and live benchmark runs on December 3, 2026 each completed 30/30 cases, with 28 automated passes and two cases selected for review. Automated conservative accuracy was 93.33\% of the 30 planned cases. The offline run used Python 3.12.14 and produced 20 deterministic fallback replies and ten intentional refusals. The live run used Python 3.11.0 and produced 15 provider-selected replies, five fallback replies and ten intentional refusals. Live-provider success was 15/20 (75\%) among observed calls. The cause of each fallback remains unestablished, with no provider errors recorded.
+
+The runner verified cited extracts against supplied evidence in 20/20 eligible answers. Retrieval candidate relevance was 10/10 of observed candidates and citation relevance was 32/32 of evaluated citations. These are deterministic checks. Semantic hallucination rate remains unmeasured. No unsupported-claim indicators were recorded under the automated rubric.
+
+For the 15 live replies, mean latency was 1.146683~s, median 0.760239~s and nearest-rank P95 2.485659~s. All 15 took less than 5~s. Among the 28 automated passes in the live run, mean latency was 1.325974~s and 27 were below 5~s. The longest fallback took 15.275385~s. The offline passing subset had mean latency 1.726905~s and 27/28 below 5~s. Runtime and execution conditions differed, limiting comparison.
+
+The developer confirmed two AI-assisted functional passes for B01 and B03. These requests lacked a supported single-store scope. Combined reviewed functional assessment was 30/30 (100\%), with 10/10 acceptable refusal outcomes. The messages could give clearer scope guidance. Developer-only UAT recorded six full passes, one qualified pass and no failures. The seven task ratings averaged 31/7 (4.43/5) from one developer. The qualified task verified readback after refresh, with a new isolated database write remaining pending. The inventory procedure task produced an intentional refusal and cited the provisional threshold strictly above ten units.
+
+\section{Business implications and limitations}
+Consistent metrics and cited historical answers could reduce duplicate lookups. Production savings and operational improvement require a real pilot with agreed tasks, time measures and user feedback. The snapshot has terminal orders and limited linked coverage. The near-miss window includes every on-time delivered order and offers limited separation. Approved SOPs, authorized hosting inputs, independent stakeholder feedback and an isolated-write UAT remain pending. Developer satisfaction exceeded the numerical target in self-testing. It does not establish stakeholder acceptance.
+
+\section{Future work and conclusion}
+Future evaluation can use approved SOP material, broader independent question sets, a hosted persistence test and a measured pilot. The prototype supplies a verified local operational baseline and transparent evidence routes. Current evidence supports prototype feasibility within the tested scope.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
