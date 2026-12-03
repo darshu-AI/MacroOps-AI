@@ -1,0 +1,2 @@
+# The manifest verifies exact bytes, including line endings on Windows.
+"Datasets/Dummy Data _Phase 03/**" -text

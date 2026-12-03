@@ -1,0 +1,39 @@
+[data-testid="stMainBlockContainer"] {
+    padding-top: 3.55rem;
+    padding-bottom: 2.5rem;
+}
+
+@media (min-width: 960px) {
+    [data-testid="stMainBlockContainer"] { padding-inline: 2.25rem; }
+}
+
+.st-key-page-header {
+    padding: .9rem 1.35rem;
+    background: linear-gradient(110deg, #142b33, #131a26 65%, #1a2036);
+    border: 1px solid #243047;
+    border-radius: .8rem;
+    border-left: .22rem solid #00d4aa;
+}
+
+.st-key-page-header h1 { font-size: clamp(1.5rem, 2.35vw, 2.1rem); letter-spacing: -.035em; }
+[data-testid="stMain"] h3 { font-size: 1.14rem; letter-spacing: -.015em; }
+[data-testid="stSidebar"] h1 { font-size: 1.55rem; }
+[data-testid="stCaptionContainer"] p { color: #8fa0ba; }
+
+[data-testid="stMetric"] {
+    box-sizing: border-box;
+    min-height: 5.8rem;
+    padding: .72rem .85rem;
+    border: 1px solid #243047;
+    border-radius: .72rem;
+    background: #131a26;
+    box-shadow: 0 .2rem .6rem #070a1138;
+}
+
+[data-testid="stMetricLabel"] { min-height: 1.45rem; }
+[data-testid="stMetricLabel"] p { color: #a9b8cd; }
+[data-testid="stMetricValue"] { font-size: 1.65rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+[data-testid="stSidebar"] button { justify-content: flex-start; text-align: left; }
+[data-testid="stSidebar"] button p { font-size: .89rem; }
+[data-testid="stChatMessage"] { background: #131a26; border: 1px solid #243047; border-radius: .75rem; }
+[data-testid="stChatMessage"] td { white-space: normal; overflow-wrap: anywhere; }

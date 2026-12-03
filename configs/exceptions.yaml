@@ -1,0 +1,72 @@
+# MacroOps AI — Stage 2 P0 exception rule configuration.
+#
+# PROVISIONAL DEFAULTS ONLY. Business rule B-09 (exception thresholds and
+# escalation rules) is unresolved in Stage 1, so every threshold below is a
+# configurable placeholder pending confirmation. Changing these values changes
+# which records are flagged; it does not modify any source data.
+#
+# All data is synthetic demonstration data. Not real company data.
+
+exception_rules:
+  sla_breach:
+    enabled: true
+    severity: high
+    applies_to: delivered_cohort
+    condition: "sla_breached == 1"
+    note: "Delivered order whose supplied SLA label says breached. Label matches actual_delivery_time > promised_time in 100,000/100,000 rows (Stage 1 verified)."
+
+  sla_near_miss:
+    enabled: true
+    severity: medium
+    applies_to: delivered_cohort
+    condition: "Delivered_On_Time, sla_breached == 0 and 0 <= minutes from completion to promise <= configured window"
+    max_minutes_until_promise: 60
+    note: "Historical completed deliveries only. The supplied snapshot has no active-order cohort. The 60-minute window remains provisional under B-09."
+
+  inventory_discrepancy:
+    enabled: true
+    severity: high
+    applies_to: inventory
+    condition: "abs(stock_variance) > discrepancy_threshold_units"
+    discrepancy_threshold_units: 10
+    note: "Default 10 units mirrors the PDF UAT example ('inventory discrepancy above 10 units'). Pending B-09 confirmation."
+
+  stockout:
+    enabled: true
+    severity: critical
+    applies_to: inventory
+    condition: "physical_stock == 0 or stockout == 'Yes'"
+    note: "Zero physical stock. 3 rows in Stage 1 verified data."
+
+  missing_items:
+    enabled: true
+    severity: medium
+    applies_to: picking
+    condition: "items_missing > 0"
+    note: "Picking record with items not found. 2,920 rows in Stage 1 verified data."
+
+  timeline_anomaly_pick_before_assign:
+    enabled: true
+    severity: low
+    applies_to: joined_operations
+    condition: "pick_end > assignment_time"
+    note: "Pick ends after rider assignment. 24,006 joined rows in Stage 1 verified data. No correction applied; B-05 unresolved."
+
+  timeline_anomaly_delivery_time_authority:
+    enabled: true
+    severity: info
+    applies_to: joined_operations
+    condition: "delivery_time != orders.actual_delivery_time"
+    note: "delivery.csv.delivery_time differs from orders.actual_delivery_time in all 25,000 joined rows. Authority unresolved (B-03); flag only."
+
+  exception_cohort_order:
+    enabled: true
+    severity: high
+    applies_to: orders
+    condition: "status in ('Cancelled', 'Failed')"
+    note: "Cancelled/Failed orders. SLA treatment unresolved (B-01/B-02); reported separately, excluded from SLA breach-rate denominator."
+
+severity_order: [critical, high, medium, low, info]
+default_severity: medium
+default_status: OPEN
+resolvable_statuses: [OPEN, ESCALATED, RESOLVED, DISMISSED]

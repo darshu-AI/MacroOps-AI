@@ -1,0 +1,54 @@
+# Python environments, caches and local machine configuration
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+
+# Rebuildable analytical data and SQLite journal files
+/Datasets/processed/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Generated profiling outputs and transient validation logs
+/reports/data_profile/*.csv
+/reports/data_profile/*.png
+/reports/stage1/build_blocked.json
+/suite_results.txt
+/suite_summary.json
+/smoke_out.txt
+/time_detect_out.txt
+/t1.txt
+/t_err.txt
+/t_out.txt
+*.tmp
+
+# Restricted internship inputs and local evidence remain outside Git.
+/Datasets/
+/Phase 03_GenAI Research_MacroEdtech.pdf
+/reports/demo/
+/reports/evaluation/**/_attempts/
+/presentation/captures/
+/research/MacroOps_AI_Overleaf.zip
+/.presentation-build/
+/.uat-private/
+/backups/
+*.bak
+*.backup
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

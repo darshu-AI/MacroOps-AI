@@ -1,0 +1,8 @@
+# Direct dependencies for Python 3.11. SQLite and unittest ship with Python.
+# The assistant backend uses the Python standard library. No model SDK is needed.
+numpy==2.4.6
+pandas==2.3.3
+PyYAML==6.0.2
+streamlit==1.53.1
+# Used by the original data profiling script.
+matplotlib==3.10.8

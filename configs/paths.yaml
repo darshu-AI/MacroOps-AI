@@ -1,0 +1,17 @@
+# MacroOps AI path configuration.
+# All paths are relative to the project root. Raw data is read-only.
+
+raw_dir: "Datasets/Dummy Data _Phase 03"
+processed_dir: "Datasets/processed"
+reports_stage1_dir: "reports/stage1"
+docs_data_dir: "docs/data"
+manifest_path: "docs/data/raw_manifest.sha256"
+analytics_db: "reports/data/analytics.sqlite"
+
+raw_files:
+  orders: "orders.csv"
+  inventory: "inventory.csv"
+  picking: "picking.csv"
+  delivery: "delivery.csv"
+  workforce: "workforce.csv"
+  readme: "README.txt"
